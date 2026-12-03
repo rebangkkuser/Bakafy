@@ -7,6 +7,7 @@ object Routes {
     const val ALBUMS = "albums"
     const val ARTISTS = "artists"
     const val PLAYLISTS = "playlists"
+    const val ABOUT = "about"
     const val NOW_PLAYING = "now-playing"
 
     const val ALBUM_DETAIL = "album/{albumId}"

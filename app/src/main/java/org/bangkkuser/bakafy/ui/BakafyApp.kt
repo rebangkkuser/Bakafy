@@ -29,6 +29,7 @@ import androidx.navigation.navArgument
 import org.bangkkuser.bakafy.R
 import org.bangkkuser.bakafy.ui.components.MiniPlayer
 import org.bangkkuser.bakafy.ui.navigation.Routes
+import org.bangkkuser.bakafy.ui.screens.about.AboutScreen
 import org.bangkkuser.bakafy.ui.screens.albums.AlbumDetailScreen
 import org.bangkkuser.bakafy.ui.screens.albums.AlbumsScreen
 import org.bangkkuser.bakafy.ui.screens.artists.ArtistDetailScreen
@@ -77,7 +78,7 @@ private fun BakafyContent() {
     val playback by viewModel.playbackState.collectAsStateWithLifecycle()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-    val showBottomBar = currentRoute != Routes.NOW_PLAYING
+    val showBottomBar = currentRoute != Routes.NOW_PLAYING && currentRoute != Routes.ABOUT
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -134,7 +135,11 @@ private fun BakafyContent() {
                 SongsScreen(
                     viewModel = viewModel,
                     onOpenNowPlaying = { navController.navigate(Routes.NOW_PLAYING) },
+                    onOpenAbout = { navController.navigate(Routes.ABOUT) },
                 )
+            }
+            composable(Routes.ABOUT) {
+                AboutScreen(onBack = { navController.popBackStack() })
             }
             composable(Routes.ALBUMS) {
                 AlbumsScreen(
