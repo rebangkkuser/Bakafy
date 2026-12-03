@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bakafy</string>
+
+    <string name="nav_songs">Songs</string>
+    <string name="nav_albums">Albums</string>
+    <string name="nav_artists">Artists</string>
+    <string name="nav_playlists">Playlists</string>
+
+    <string name="songs_title">Songs</string>
+    <string name="albums_title">Albums</string>
+    <string name="artists_title">Artists</string>
+    <string name="playlists_title">Playlists</string>
+    <string name="now_playing">Now playing</string>
+
+    <string name="permission_title">Access your music</string>
+    <string name="permission_message">Bakafy needs access to the audio files on this device to build your local library.</string>
+    <string name="permission_grant">Allow access</string>
+    <string name="permission_open_settings">Open settings</string>
+    <string name="permission_denied">Access was denied. Enable music access in system settings to continue.</string>
+    <string name="nothing_playing">Nothing playing</string>
+
+    <string name="empty_library">No music found</string>
+    <string name="empty_library_message">Audio files stored on this device will appear here.</string>
+    <string name="empty_albums">No albums found</string>
+    <string name="empty_artists">No artists found</string>
+    <string name="empty_playlists">No playlists yet</string>
+    <string name="empty_playlist_message">Create a playlist and add songs from your library.</string>
+    <string name="empty_album_message">This album has no playable tracks.</string>
+    <string name="empty_artist_message">This artist has no playable tracks.</string>
+
+    <string name="refresh_library">Refresh library</string>
+    <string name="scanning">Scanning library…</string>
+    <string name="scan_complete">Library updated</string>
+    <string name="scan_failed">Could not scan the library</string>
+    <string name="scan_running">Library scan already running</string>
+
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="repeat">Repeat</string>
+    <string name="play_all">Play all</string>
+    <string name="shuffle_all">Shuffle all</string>
+
+    <string name="unknown_title">Unknown title</string>
+    <string name="unknown_artist">Unknown artist</string>
+    <string name="unknown_album">Unknown album</string>
+
+    <string name="new_playlist">New playlist</string>
+    <string name="playlist_name">Playlist name</string>
+    <string name="create">Create</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="add_to_playlist">Add to playlist</string>
+    <string name="remove_from_playlist">Remove from playlist</string>
+    <string name="no_playlists_to_add">Create a playlist first.</string>
+
+    <string name="back">Back</string>
+    <string name="more_options">More options</string>
+    <string name="album_art">Album artwork</string>
+    <string name="song_count">%1$d songs</string>
+    <string name="album_count">%1$d albums</string>
+    <string name="track_number">%1$d</string>
+</resources>

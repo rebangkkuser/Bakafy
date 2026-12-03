@@ -60,15 +60,15 @@ Builds and compilation must be performed exclusively through GitHub Actions. See
 
 📋 Roadmap
 
-- [ ] Project foundation and architecture
+- [x] Project foundation and architecture
 - [ ] Material 3 Expressive interface
-- [ ] Local music library scanning
-- [ ] Audio playback with Media3
-- [ ] Playback queue
-- [ ] Playlists
-- [ ] Album and artist browsing
-- [ ] Room database integration
-- [ ] Dynamic color support
+- [x] Local music library scanning
+- [x] Audio playback with Media3
+- [x] Playback queue
+- [x] Playlists
+- [x] Album and artist browsing
+- [x] Room database integration
+- [x] Dynamic color support
 - [ ] Accessibility improvements
 
 📄 License
