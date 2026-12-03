@@ -1,4 +1,5 @@
 # Bakafy
+![BakafyLogo](Bakafy.png)
 
 A local-first, offline music player for Android.
 
