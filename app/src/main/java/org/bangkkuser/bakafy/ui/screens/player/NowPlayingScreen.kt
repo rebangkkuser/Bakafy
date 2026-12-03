@@ -25,7 +25,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -44,6 +43,7 @@ import androidx.media3.common.Player
 import org.bangkkuser.bakafy.R
 import org.bangkkuser.bakafy.ui.MusicViewModel
 import org.bangkkuser.bakafy.ui.components.AlbumArt
+import org.bangkkuser.bakafy.ui.components.WaveformSeekBar
 import org.bangkkuser.bakafy.ui.util.formatDuration
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -58,7 +58,6 @@ fun NowPlayingScreen(
     var dragPosition by remember { mutableStateOf(0f) }
 
     val duration = state.durationMs.coerceAtLeast(0L)
-    val sliderRange = 0f..duration.toFloat().coerceAtLeast(1f)
     val sliderValue =
         if (isDragging) {
             dragPosition
@@ -118,17 +117,18 @@ fun NowPlayingScreen(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Spacer(modifier = Modifier.height(24.dp))
-                Slider(
-                    value = sliderValue,
-                    onValueChange = {
+                WaveformSeekBar(
+                    positionMs = sliderValue.toLong(),
+                    durationMs = duration,
+                    contentDescription = stringResource(R.string.seek_track),
+                    onPositionChange = {
                         isDragging = true
-                        dragPosition = it
+                        dragPosition = it.toFloat()
                     },
-                    onValueChangeFinished = {
+                    onPositionChangeFinished = {
                         viewModel.seekTo(dragPosition.toLong())
                         isDragging = false
                     },
-                    valueRange = sliderRange,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Row(
