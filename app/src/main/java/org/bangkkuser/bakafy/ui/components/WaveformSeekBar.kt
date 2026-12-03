@@ -9,18 +9,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.dp
-import kotlin.math.abs
 import kotlin.math.roundToLong
 import kotlin.math.sin
 
@@ -33,7 +33,6 @@ fun WaveformSeekBar(
     onPositionChangeFinished: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val bars = remember { List(BAR_COUNT) { index -> waveformHeight(index) } }
     val progress = if (durationMs > 0L) {
         (positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f)
     } else {
@@ -90,34 +89,31 @@ fun WaveformSeekBar(
                 }
             },
     ) {
-        val gap = 2.dp.toPx()
-        val barWidth = (size.width - gap * (bars.size - 1)) / bars.size
         val centerY = size.height / 2f
         val progressX = size.width * progress
+        val amplitude = size.height * 0.3f
+        val strokeWidth = 3.dp.toPx()
+        val wave = Path().apply {
+            for (sample in 0..WAVE_SAMPLES) {
+                val x = size.width * sample / WAVE_SAMPLES
+                val phase = sample.toFloat() / WAVE_SAMPLES * WAVE_CYCLES * TWO_PI
+                val y = centerY + sin(phase) * amplitude
+                if (sample == 0) {
+                    moveTo(x, y)
+                } else {
+                    lineTo(x, y)
+                }
+            }
+        }
+        val waveStyle = Stroke(width = strokeWidth, cap = StrokeCap.Round)
 
-        bars.forEachIndexed { index, heightFraction ->
-            val barHeight = size.height * heightFraction
-            val left = index * (barWidth + gap)
-            val top = centerY - barHeight / 2f
-            val color = if (left + barWidth / 2f <= progressX) activeColor else inactiveColor
-            drawRoundRect(
-                color = color,
-                topLeft = Offset(left, top),
-                size = Size(barWidth, barHeight),
-                cornerRadius = CornerRadius(barWidth / 2f),
-            )
+        drawPath(wave, inactiveColor, style = waveStyle)
+        clipRect(right = progressX) {
+            drawPath(wave, activeColor, style = waveStyle)
         }
     }
 }
 
-private fun waveformHeight(index: Int): Float {
-    val position = index.toFloat()
-    val shape = abs(
-        sin(position * 0.62f) * 0.56f +
-            sin(position * 1.31f) * 0.29f +
-            sin(position * 2.37f) * 0.15f,
-    )
-    return 0.18f + shape * 0.72f
-}
-
-private const val BAR_COUNT = 48
+private const val WAVE_SAMPLES = 128
+private const val WAVE_CYCLES = 4f
+private const val TWO_PI = 6.2831855f
