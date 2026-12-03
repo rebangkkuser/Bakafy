@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "org.bangkkuser.bakafy"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "org.bangkkuser.bakafy"
