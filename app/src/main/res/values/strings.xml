@@ -16,6 +16,7 @@
     <string name="about_title">About Bakafy</string>
     <string name="about_version">Version 0.1.0</string>
     <string name="about_description">An offline music player for your local library.</string>
+    <string name="github_repository">View on GitHub</string>
     <string name="credits_title">Credits</string>
     <string name="credit_creator">Created by bangkkuser</string>
     <string name="credit_icon">App icon by bangkkuser</string>

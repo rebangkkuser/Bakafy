@@ -10,3 +10,5 @@
 local.properties
 *.hprof
 /app/build/
+
+bakafy.jks

@@ -4,6 +4,15 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+val releaseKeystore = rootProject.file("bakafy.jks")
+val releaseStorePassword = providers.environmentVariable("BAKAFY_KEYSTORE_PASSWORD").orNull
+val releaseKeyAlias = providers.environmentVariable("BAKAFY_KEY_ALIAS").orNull
+val releaseKeyPassword = providers.environmentVariable("BAKAFY_KEY_PASSWORD").orNull
+val canSignRelease = releaseKeystore.exists() &&
+    !releaseStorePassword.isNullOrBlank() &&
+    !releaseKeyAlias.isNullOrBlank() &&
+    !releaseKeyPassword.isNullOrBlank()
+
 android {
     namespace = "org.bangkkuser.bakafy"
     compileSdk = 37
@@ -20,8 +29,22 @@ android {
         }
     }
 
+    signingConfigs {
+        if (canSignRelease) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (canSignRelease) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
