@@ -3,6 +3,7 @@ package org.bangkkuser.bakafy.data.media
 import android.content.ContentUris
 import android.content.Context
 import android.provider.MediaStore
+import android.net.Uri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.bangkkuser.bakafy.R
@@ -85,7 +86,9 @@ class MediaStoreScanner(private val context: Context) {
         if (albumId <= 0L) {
             null
         } else {
-            ContentUris.withAppendedId(MediaStore.Audio.Albums.EXTERNAL_CONTENT_URI, albumId)
-                .toString()
+            ContentUris.withAppendedId(
+                Uri.parse("content://media/external/audio/albumart"),
+                albumId,
+            ).toString()
         }
 }
