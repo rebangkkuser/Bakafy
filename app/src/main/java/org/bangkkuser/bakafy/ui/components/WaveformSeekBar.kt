@@ -56,7 +56,7 @@ fun WaveformSeekBar(
                 .height(32.dp),
             color = MaterialTheme.colorScheme.primary,
             trackColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.28f),
-            amplitude = 0.7f,
+            amplitude = { 0.7f },
             wavelength = 24.dp,
             waveSpeed = 24.dp,
         )
