@@ -69,7 +69,7 @@ class MediaStoreScanner(private val context: Context) {
                     trackNumber = cursor.getInt(trackColumn),
                     year = cursor.getInt(yearColumn),
                     contentUri = ContentUris.withAppendedId(collection, id).toString(),
-                    albumArtUri = albumArtUri(albumId),
+                    albumArtUri = albumArtUri(ContentUris.withAppendedId(collection, id)),
                     mimeType = cursor.getString(mimeColumn),
                     dateAdded = cursor.getLong(dateAddedColumn),
                 )
@@ -82,13 +82,6 @@ class MediaStoreScanner(private val context: Context) {
     private fun String.normalized(): String? =
         trim().takeUnless { it.isEmpty() || it == "<unknown>" }
 
-    private fun albumArtUri(albumId: Long): String? =
-        if (albumId <= 0L) {
-            null
-        } else {
-            ContentUris.withAppendedId(
-                Uri.parse("content://media/external/audio/albumart"),
-                albumId,
-            ).toString()
-        }
+    private fun albumArtUri(mediaUri: Uri): String =
+        Uri.withAppendedPath(mediaUri, "albumart").toString()
 }
