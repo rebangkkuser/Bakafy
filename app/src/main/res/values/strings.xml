@@ -22,6 +22,25 @@
     <string name="credit_icon">App icon by bangkkuser</string>
     <string name="credit_license">Licensed under GPL-3.0</string>
     <string name="app_icon">Bakafy app icon</string>
+    <string name="android_logo">Android logo</string>
+
+    <string name="help">Help</string>
+    <string name="help_title">Help</string>
+    <string name="help_hero_title">How can we help?</string>
+    <string name="help_hero_description">Quick tips for getting the most out of your local library.</string>
+    <string name="help_getting_started">Getting started</string>
+    <string name="help_tip_scan_title">Build your library</string>
+    <string name="help_tip_scan_description">Tap the refresh button to scan this device for audio files. Bakafy only reads files stored locally.</string>
+    <string name="help_tip_playback_title">Play and control music</string>
+    <string name="help_tip_playback_description">Choose a song to start playback, then use the mini player or the now playing screen for pause, skip, shuffle and repeat.</string>
+    <string name="help_tip_playlists_title">Organize with playlists</string>
+    <string name="help_tip_playlists_description">Open a song\'s menu to add it to a playlist, or create a new playlist from the Playlists tab.</string>
+    <string name="help_tip_offline_title">Private and offline</string>
+    <string name="help_tip_offline_description">Bakafy plays your music without an internet connection and never uploads your files anywhere.</string>
+    <string name="help_links">Links</string>
+    <string name="help_source_code">Source code</string>
+    <string name="help_report_bug">Report an issue</string>
+    <string name="help_open_source">View source</string>
 
     <string name="permission_title">Access your music</string>
     <string name="permission_message">Bakafy needs access to the audio files on this device to build your local library.</string>

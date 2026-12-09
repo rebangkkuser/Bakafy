@@ -22,7 +22,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -47,6 +47,7 @@ import org.bangkkuser.bakafy.ui.components.TrackRow
 fun SongsScreen(
     viewModel: MusicViewModel,
     onOpenNowPlaying: () -> Unit,
+    onOpenHelp: () -> Unit,
     onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -71,6 +72,13 @@ fun SongsScreen(
                     onDismissRequest = { menuExpanded = false },
                 ) {
                     DropdownMenuItem(
+                        text = { Text(stringResource(R.string.help)) },
+                        onClick = {
+                            menuExpanded = false
+                            onOpenHelp()
+                        },
+                    )
+                    DropdownMenuItem(
                         text = { Text(stringResource(R.string.about)) },
                         onClick = {
                             menuExpanded = false
@@ -88,7 +96,7 @@ fun SongsScreen(
         )
         val currentScanState = scanState
         if (currentScanState is ScanState.Scanning) {
-            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
         } else if (currentScanState is ScanState.Error) {
             Text(
                 text = currentScanState.message ?: stringResource(R.string.scan_failed),
@@ -101,6 +109,7 @@ fun SongsScreen(
             EmptyState(
                 title = stringResource(R.string.empty_library),
                 message = stringResource(R.string.empty_library_message),
+                loading = currentScanState is ScanState.Scanning,
             )
         } else {
             LazyColumn(modifier = Modifier.fillMaxSize()) {

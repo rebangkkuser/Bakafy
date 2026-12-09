@@ -34,6 +34,7 @@ import org.bangkkuser.bakafy.ui.screens.albums.AlbumDetailScreen
 import org.bangkkuser.bakafy.ui.screens.albums.AlbumsScreen
 import org.bangkkuser.bakafy.ui.screens.artists.ArtistDetailScreen
 import org.bangkkuser.bakafy.ui.screens.artists.ArtistsScreen
+import org.bangkkuser.bakafy.ui.screens.help.HelpScreen
 import org.bangkkuser.bakafy.ui.screens.library.SongsScreen
 import org.bangkkuser.bakafy.ui.screens.permission.PermissionScreen
 import org.bangkkuser.bakafy.ui.screens.player.NowPlayingScreen
@@ -78,7 +79,9 @@ private fun BakafyContent() {
     val playback by viewModel.playbackState.collectAsStateWithLifecycle()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-    val showBottomBar = currentRoute != Routes.NOW_PLAYING && currentRoute != Routes.ABOUT
+    val showBottomBar = currentRoute != Routes.NOW_PLAYING &&
+        currentRoute != Routes.ABOUT &&
+        currentRoute != Routes.HELP
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -135,6 +138,13 @@ private fun BakafyContent() {
                 SongsScreen(
                     viewModel = viewModel,
                     onOpenNowPlaying = { navController.navigate(Routes.NOW_PLAYING) },
+                    onOpenHelp = { navController.navigate(Routes.HELP) },
+                    onOpenAbout = { navController.navigate(Routes.ABOUT) },
+                )
+            }
+            composable(Routes.HELP) {
+                HelpScreen(
+                    onBack = { navController.popBackStack() },
                     onOpenAbout = { navController.navigate(Routes.ABOUT) },
                 )
             }
