@@ -9,9 +9,9 @@ import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PlaylistPlay
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ShortNavigationBar
+import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,6 +40,7 @@ import org.bangkkuser.bakafy.ui.screens.permission.PermissionScreen
 import org.bangkkuser.bakafy.ui.screens.player.NowPlayingScreen
 import org.bangkkuser.bakafy.ui.screens.playlists.PlaylistDetailScreen
 import org.bangkkuser.bakafy.ui.screens.playlists.PlaylistsScreen
+import org.bangkkuser.bakafy.ui.screens.settings.SettingsScreen
 import org.bangkkuser.bakafy.ui.util.bakafyViewModel
 import org.bangkkuser.bakafy.ui.util.rememberAudioPermissionController
 
@@ -74,14 +75,19 @@ fun BakafyApp() {
 private fun BakafyContent() {
     val navController = rememberNavController()
     val viewModel = bakafyViewModel { container ->
-        MusicViewModel(container.musicRepository, container.playbackConnection)
+        MusicViewModel(
+            container.musicRepository,
+            container.playbackConnection,
+            container.preferences,
+        )
     }
     val playback by viewModel.playbackState.collectAsStateWithLifecycle()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val showBottomBar = currentRoute != Routes.NOW_PLAYING &&
         currentRoute != Routes.ABOUT &&
-        currentRoute != Routes.HELP
+        currentRoute != Routes.HELP &&
+        currentRoute != Routes.SETTINGS
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -98,9 +104,9 @@ private fun BakafyContent() {
                         onTogglePlayPause = viewModel::togglePlayPause,
                         onNext = viewModel::next,
                     )
-                    NavigationBar {
+                    ShortNavigationBar {
                         topLevelDestinations.forEach { destination ->
-                            NavigationBarItem(
+                            ShortNavigationBarItem(
                                 selected = currentRoute == destination.route,
                                 onClick = {
                                     navController.navigate(destination.route) {
@@ -139,12 +145,21 @@ private fun BakafyContent() {
                     viewModel = viewModel,
                     onOpenNowPlaying = { navController.navigate(Routes.NOW_PLAYING) },
                     onOpenHelp = { navController.navigate(Routes.HELP) },
+                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                     onOpenAbout = { navController.navigate(Routes.ABOUT) },
                 )
             }
             composable(Routes.HELP) {
                 HelpScreen(
                     onBack = { navController.popBackStack() },
+                    onOpenAbout = { navController.navigate(Routes.ABOUT) },
+                )
+            }
+            composable(Routes.SETTINGS) {
+                SettingsScreen(
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() },
+                    onOpenHelp = { navController.navigate(Routes.HELP) },
                     onOpenAbout = { navController.navigate(Routes.ABOUT) },
                 )
             }

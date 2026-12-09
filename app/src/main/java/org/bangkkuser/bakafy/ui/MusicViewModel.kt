@@ -10,6 +10,9 @@ import org.bangkkuser.bakafy.data.local.AlbumSummary
 import org.bangkkuser.bakafy.data.local.ArtistSummary
 import org.bangkkuser.bakafy.data.local.PlaylistSummary
 import org.bangkkuser.bakafy.data.local.TrackEntity
+import org.bangkkuser.bakafy.data.preferences.AppPreferences
+import org.bangkkuser.bakafy.data.preferences.AppSettings
+import org.bangkkuser.bakafy.data.preferences.ThemeMode
 import org.bangkkuser.bakafy.data.repository.MusicRepository
 import org.bangkkuser.bakafy.data.repository.ScanState
 import org.bangkkuser.bakafy.playback.PlaybackConnection
@@ -18,6 +21,7 @@ import org.bangkkuser.bakafy.playback.PlaybackState
 class MusicViewModel(
     private val repository: MusicRepository,
     private val playback: PlaybackConnection,
+    private val preferences: AppPreferences,
 ) : ViewModel() {
 
     val tracks: StateFlow<List<TrackEntity>> = repository.tracks.stateIn(
@@ -47,6 +51,8 @@ class MusicViewModel(
     val scanState: StateFlow<ScanState> = repository.scanState
 
     val playbackState: StateFlow<PlaybackState> = playback.state
+
+    val settings: StateFlow<AppSettings> = preferences.settings
 
     init {
         refreshLibrary()
@@ -105,4 +111,10 @@ class MusicViewModel(
     fun removeFromPlaylist(playlistId: Long, trackId: Long) {
         viewModelScope.launch { repository.removeFromPlaylist(playlistId, trackId) }
     }
+
+    fun setThemeMode(mode: ThemeMode) = preferences.setThemeMode(mode)
+
+    fun setDynamicColor(enabled: Boolean) = preferences.setDynamicColor(enabled)
+
+    fun setShowLosslessBadges(enabled: Boolean) = preferences.setShowLosslessBadges(enabled)
 }

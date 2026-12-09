@@ -32,10 +32,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,8 +61,9 @@ fun HelpScreen(
     val uriHandler = LocalUriHandler.current
 
     Column(modifier = modifier.fillMaxSize()) {
-        TopAppBar(
+        MediumFlexibleTopAppBar(
             title = { Text(stringResource(R.string.help_title)) },
+            subtitle = { Text(stringResource(R.string.help_subtitle)) },
             navigationIcon = {
                 IconButton(onClick = onBack) {
                     Icon(

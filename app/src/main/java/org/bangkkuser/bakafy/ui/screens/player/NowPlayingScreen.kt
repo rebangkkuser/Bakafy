@@ -26,6 +26,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -43,6 +44,7 @@ import androidx.media3.common.Player
 import org.bangkkuser.bakafy.R
 import org.bangkkuser.bakafy.ui.MusicViewModel
 import org.bangkkuser.bakafy.ui.components.AlbumArt
+import org.bangkkuser.bakafy.ui.components.LosslessBadge
 import org.bangkkuser.bakafy.ui.components.WaveformSeekBar
 import org.bangkkuser.bakafy.ui.util.formatDuration
 
@@ -54,6 +56,7 @@ fun NowPlayingScreen(
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.playbackState.collectAsStateWithLifecycle()
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
     var isDragging by remember { mutableStateOf(false) }
     var dragPosition by remember { mutableStateOf(0f) }
 
@@ -116,11 +119,43 @@ fun NowPlayingScreen(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                if ((state.isLossless && settings.showLosslessBadges) || state.codecLabel != null) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (state.isLossless && settings.showLosslessBadges) {
+                            LosslessBadge()
+                        }
+                        state.codecLabel?.let { codec ->
+                            Text(
+                                text = buildString {
+                                    append(codec)
+                                    if (state.sampleRateHz > 0) {
+                                        append(" · ")
+                                        append(state.sampleRateHz)
+                                        append(" Hz")
+                                    }
+                                    if (state.channelCount > 0) {
+                                        append(" · ")
+                                        append(state.channelCount)
+                                        append(" ch")
+                                    }
+                                },
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
                 Spacer(modifier = Modifier.height(24.dp))
                 WaveformSeekBar(
                     positionMs = sliderValue.toLong(),
                     durationMs = duration,
                     contentDescription = stringResource(R.string.seek_track),
+                    isPlaying = state.isPlaying,
+                    isSeeking = isDragging,
                     onPositionChange = {
                         isDragging = true
                         dragPosition = it.toFloat()
@@ -155,16 +190,13 @@ fun NowPlayingScreen(
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    IconButton(onClick = viewModel::toggleShuffle) {
+                    ToggleButton(
+                        checked = state.shuffleEnabled,
+                        onCheckedChange = { viewModel.toggleShuffle() },
+                    ) {
                         Icon(
                             imageVector = Icons.Rounded.Shuffle,
                             contentDescription = stringResource(R.string.shuffle),
-                            tint =
-                                if (state.shuffleEnabled) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                },
                         )
                     }
                     IconButton(

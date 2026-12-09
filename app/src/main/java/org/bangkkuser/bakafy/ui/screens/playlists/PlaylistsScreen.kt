@@ -14,8 +14,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,7 +43,10 @@ fun PlaylistsScreen(
 
     Box(modifier = modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
-            TopAppBar(title = { Text(stringResource(R.string.playlists_title)) })
+            MediumFlexibleTopAppBar(
+                title = { Text(stringResource(R.string.playlists_title)) },
+                subtitle = { Text(stringResource(R.string.playlist_count, playlists.size)) },
+            )
             if (playlists.isEmpty()) {
                 EmptyState(
                     title = stringResource(R.string.empty_playlists),

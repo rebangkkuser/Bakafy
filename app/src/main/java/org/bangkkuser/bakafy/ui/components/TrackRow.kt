@@ -1,7 +1,9 @@
 package org.bangkkuser.bakafy.ui.components
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.MoreVert
@@ -17,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -24,12 +27,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.bangkkuser.bakafy.R
 import org.bangkkuser.bakafy.data.local.TrackEntity
+import org.bangkkuser.bakafy.domain.isLossless
 
 @Composable
 fun TrackRow(
     track: TrackEntity,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    showLosslessBadge: Boolean = true,
     onAddToPlaylist: (() -> Unit)? = null,
     onRemoveFromPlaylist: (() -> Unit)? = null,
 ) {
@@ -53,11 +58,20 @@ fun TrackRow(
             )
         },
         supportingContent = {
-            Text(
-                text = track.artist ?: stringResource(R.string.unknown_artist),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    text = track.artist ?: stringResource(R.string.unknown_artist),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                if (showLosslessBadge && track.isLossless) {
+                    LosslessBadge()
+                }
+            }
         },
         trailingContent = {
             if (onAddToPlaylist != null || onRemoveFromPlaylist != null) {

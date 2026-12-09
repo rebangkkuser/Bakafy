@@ -61,8 +61,10 @@ Builds and compilation must be performed exclusively through GitHub Actions. See
 📋 Roadmap
 
 - [x] Project foundation and architecture
-- [ ] Material 3 Expressive interface
+- [x] Material 3 Expressive interface
 - [x] Local music library scanning
+- [x] Lossless audio detection and badges
+- [x] Settings hub (theme, dynamic color, audio info)
 - [x] Audio playback with Media3
 - [x] Playback queue
 - [x] Playlists

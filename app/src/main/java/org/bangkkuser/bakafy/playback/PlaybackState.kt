@@ -13,4 +13,8 @@ data class PlaybackState(
     val durationMs: Long = 0L,
     val shuffleEnabled: Boolean = false,
     val repeatMode: Int = Player.REPEAT_MODE_OFF,
+    val codecLabel: String? = null,
+    val sampleRateHz: Int = 0,
+    val channelCount: Int = 0,
+    val isLossless: Boolean = false,
 )

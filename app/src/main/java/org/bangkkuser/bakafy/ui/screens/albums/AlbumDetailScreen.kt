@@ -18,8 +18,8 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,11 +51,12 @@ fun AlbumDetailScreen(
     val tracksFlow = remember(albumId) { viewModel.albumTracks(albumId) }
     val tracks by tracksFlow.collectAsStateWithLifecycle(initialValue = emptyList())
     val playlists by viewModel.playlists.collectAsStateWithLifecycle()
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
     var pickerTrackId by remember { mutableStateOf<Long?>(null) }
     val album = tracks.firstOrNull()
 
     Column(modifier = modifier.fillMaxSize()) {
-        TopAppBar(
+        MediumFlexibleTopAppBar(
             title = {
                 Text(
                     text = album?.album ?: stringResource(R.string.albums_title),
@@ -63,6 +64,7 @@ fun AlbumDetailScreen(
                     overflow = TextOverflow.Ellipsis,
                 )
             },
+            subtitle = { Text(stringResource(R.string.song_count, tracks.size)) },
             navigationIcon = {
                 IconButton(onClick = onBack) {
                     Icon(
@@ -125,6 +127,7 @@ fun AlbumDetailScreen(
                 itemsIndexed(tracks, key = { _, track -> track.id }) { index, track ->
                     TrackRow(
                         track = track,
+                        showLosslessBadge = settings.showLosslessBadges,
                         onClick = {
                             viewModel.playTrack(tracks, index)
                             onOpenNowPlaying()

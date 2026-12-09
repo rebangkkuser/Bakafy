@@ -14,9 +14,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -38,7 +38,10 @@ fun ArtistsScreen(
     val artists by viewModel.artists.collectAsStateWithLifecycle()
 
     Column(modifier = modifier.fillMaxSize()) {
-        TopAppBar(title = { Text(stringResource(R.string.artists_title)) })
+        MediumFlexibleTopAppBar(
+            title = { Text(stringResource(R.string.artists_title)) },
+            subtitle = { Text(stringResource(R.string.artist_count, artists.size)) },
+        )
         if (artists.isEmpty()) {
             EmptyState(
                 title = stringResource(R.string.empty_artists),

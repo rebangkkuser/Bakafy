@@ -14,8 +14,8 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -38,7 +38,10 @@ fun AlbumsScreen(
     val albums by viewModel.albums.collectAsStateWithLifecycle()
 
     Column(modifier = modifier.fillMaxSize()) {
-        TopAppBar(title = { Text(stringResource(R.string.albums_title)) })
+        MediumFlexibleTopAppBar(
+            title = { Text(stringResource(R.string.albums_title)) },
+            subtitle = { Text(stringResource(R.string.album_count, albums.size)) },
+        )
         if (albums.isEmpty()) {
             EmptyState(
                 title = stringResource(R.string.empty_albums),

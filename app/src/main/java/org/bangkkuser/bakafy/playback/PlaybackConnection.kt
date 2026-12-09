@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.net.Uri
 import androidx.core.content.ContextCompat
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.bangkkuser.bakafy.data.local.TrackEntity
+import org.bangkkuser.bakafy.domain.AudioFormats
 
 class PlaybackConnection(
     private val context: Context,
@@ -141,6 +143,10 @@ class PlaybackConnection(
     private fun publish(player: Player) {
         val item = player.currentMediaItem
         val duration = player.duration
+        val audioFormat = player.currentTracks.groups
+            .firstOrNull { it.type == C.TRACK_TYPE_AUDIO && it.length > 0 }
+            ?.getTrackFormat(0)
+        val mimeType = audioFormat?.sampleMimeType
         _state.value = PlaybackState(
             isConnected = true,
             isPlaying = player.isPlaying,
@@ -152,6 +158,10 @@ class PlaybackConnection(
             durationMs = if (duration > 0L) duration else 0L,
             shuffleEnabled = player.shuffleModeEnabled,
             repeatMode = player.repeatMode,
+            codecLabel = AudioFormats.codecLabel(mimeType, audioFormat?.codecs),
+            sampleRateHz = audioFormat?.sampleRate?.takeIf { it > 0 } ?: 0,
+            channelCount = audioFormat?.channelCount?.takeIf { it > 0 } ?: 0,
+            isLossless = AudioFormats.isLossless(mimeType, audioFormat?.codecs),
         )
     }
 
