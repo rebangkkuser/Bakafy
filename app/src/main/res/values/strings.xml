@@ -3,7 +3,7 @@
     <string name="app_name">Bakafy</string>
 
     <string name="widget_label">Bakafy player</string>
-    <string name="widget_description">See the current track and control Bakafy playback from your home screen.</string>
+    <string name="widget_description">See the current track and control Bakafy playback. Resize it to any shape you like.</string>
 
     <string name="nav_songs">Songs</string>
     <string name="nav_albums">Albums</string>
@@ -17,7 +17,7 @@
     <string name="now_playing">Now playing</string>
     <string name="about">About</string>
     <string name="about_title">About Bakafy</string>
-    <string name="about_version">Version 0.3.0</string>
+    <string name="about_version">Version 0.3.1</string>
     <string name="about_description">An offline music player for your local library.</string>
     <string name="github_repository">View on GitHub</string>
     <string name="credits_title">Credits</string>

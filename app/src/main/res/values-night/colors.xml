@@ -4,4 +4,10 @@
     <color name="widget_on_surface">#FFFFFF</color>
     <color name="widget_on_surface_variant">#CAC4D0</color>
     <color name="widget_art_background">#2B2147</color>
+    <color name="widget_control_background">#4A4458</color>
+    <color name="widget_primary_container">#4F378B</color>
+    <color name="widget_on_control">#E8DEF8</color>
+    <color name="widget_on_primary_container">#EADDFF</color>
+    <color name="widget_on_image">#FFFFFF</color>
+    <color name="widget_overlay_control">#40FFFFFF</color>
 </resources>

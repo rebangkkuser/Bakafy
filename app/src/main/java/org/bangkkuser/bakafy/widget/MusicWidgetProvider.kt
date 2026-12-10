@@ -9,6 +9,8 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.provider.Settings
+import android.view.View
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import androidx.media3.common.Player
@@ -16,6 +18,7 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -36,6 +39,19 @@ class MusicWidgetProvider : AppWidgetProvider() {
             manager = appWidgetManager,
             ids = appWidgetIds,
         )
+    }
+
+    override fun onEnabled(context: Context) {
+        render(context, loadSnapshot(context))
+    }
+
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: android.os.Bundle,
+    ) {
+        render(context, loadSnapshot(context))
     }
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -116,14 +132,18 @@ class MusicWidgetProvider : AppWidgetProvider() {
         private const val KEY_ARTIST = "artist"
         private const val KEY_ART_URI = "art_uri"
         private const val KEY_IS_PLAYING = "is_playing"
+        private const val KEY_BOOT_COUNT = "boot_count"
 
         private const val TARGET_ART_SIZE = 256
         private const val PREVIOUS_RESTART_THRESHOLD_MS = 3_000L
+        private const val ASPECT_RATIO_THRESHOLD = 1.3f
 
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
+        private var renderJob: Job? = null
         private var cachedArtUri: String? = null
         private var cachedArt: Bitmap? = null
+        private var cachedBootCount: Int? = null
 
         private data class Snapshot(
             val title: String? = null,
@@ -159,10 +179,31 @@ class MusicWidgetProvider : AppWidgetProvider() {
             ),
         ) {
             if (ids.isEmpty()) return
-            scope.launch {
+            renderJob?.cancel()
+            renderJob = scope.launch {
                 val art = snapshot.albumArtUri?.let { loadArt(context, it) }
-                val views = buildViews(context, snapshot, art)
-                ids.forEach { manager.updateAppWidget(it, views) }
+                ids.forEach { id ->
+                    val views = buildViews(
+                        context = context,
+                        snapshot = snapshot,
+                        art = art,
+                        layoutRes = layoutFor(manager, id),
+                    )
+                    manager.updateAppWidget(id, views)
+                }
+            }
+        }
+
+        private fun layoutFor(manager: AppWidgetManager, appWidgetId: Int): Int {
+            val options = manager.getAppWidgetOptions(appWidgetId)
+            val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
+            val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
+            if (width <= 0 || height <= 0) return R.layout.widget_music_square
+            val ratio = width.toFloat() / height.toFloat()
+            return when {
+                ratio >= ASPECT_RATIO_THRESHOLD -> R.layout.widget_music_wide
+                ratio <= 1f / ASPECT_RATIO_THRESHOLD -> R.layout.widget_music_tall
+                else -> R.layout.widget_music_square
             }
         }
 
@@ -170,8 +211,9 @@ class MusicWidgetProvider : AppWidgetProvider() {
             context: Context,
             snapshot: Snapshot,
             art: Bitmap?,
+            layoutRes: Int,
         ): RemoteViews {
-            val views = RemoteViews(context.packageName, R.layout.widget_music)
+            val views = RemoteViews(context.packageName, layoutRes)
             val hasTrack = !snapshot.title.isNullOrBlank()
             val title = snapshot.title?.takeIf { it.isNotBlank() }
                 ?: context.getString(R.string.nothing_playing)
@@ -181,6 +223,10 @@ class MusicWidgetProvider : AppWidgetProvider() {
                 )
             views.setTextViewText(R.id.widget_title, title)
             views.setTextViewText(R.id.widget_artist, artist)
+            views.setViewVisibility(
+                R.id.widget_artist,
+                if (layoutRes == R.layout.widget_music_square) View.GONE else View.VISIBLE,
+            )
             if (art != null) {
                 views.setImageViewBitmap(R.id.widget_art, art)
             } else {
@@ -278,17 +324,40 @@ class MusicWidgetProvider : AppWidgetProvider() {
                 .putString(KEY_ARTIST, snapshot.artist)
                 .putString(KEY_ART_URI, snapshot.albumArtUri)
                 .putBoolean(KEY_IS_PLAYING, snapshot.isPlaying)
+                .putInt(KEY_BOOT_COUNT, bootCount(context))
                 .apply()
         }
 
         private fun loadSnapshot(context: Context): Snapshot {
             val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            val savedBootCount = prefs.getInt(KEY_BOOT_COUNT, -1)
+            val currentBootCount = bootCount(context)
+            if (savedBootCount != -1 &&
+                currentBootCount != -1 &&
+                savedBootCount != currentBootCount
+            ) {
+                return Snapshot()
+            }
             return Snapshot(
                 title = prefs.getString(KEY_TITLE, null),
                 artist = prefs.getString(KEY_ARTIST, null),
                 albumArtUri = prefs.getString(KEY_ART_URI, null),
                 isPlaying = prefs.getBoolean(KEY_IS_PLAYING, false),
             )
+        }
+
+        private fun bootCount(context: Context): Int {
+            cachedBootCount?.let { return it }
+            val count = runCatching {
+                Settings.Global.getInt(
+                    context.contentResolver,
+                    Settings.Global.BOOT_COUNT,
+                )
+            }.getOrDefault(-1)
+            if (count != -1) {
+                cachedBootCount = count
+            }
+            return count
         }
     }
 }

@@ -2,6 +2,21 @@
 
 All notable changes to Bakafy are documented in this file.
 
+## [0.3.1] - 2026-12-10
+
+### Added
+
+- Added adaptive home screen widgets with compact square, landscape, and portrait layouts that can be resized freely.
+- Added Material Symbols Rounded (M3) playback icons and Material You monochrome app icon support.
+
+### Changed
+
+- Improved widget synchronization so layouts follow resizes, playback changes update immediately, and outdated renders are discarded.
+
+### Release
+
+- Set the app version to **0.3.1**.
+
 ## [0.3.0] - 2026-12-10
 
 ### Added

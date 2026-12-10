@@ -34,6 +34,7 @@ class MusicService : MediaSessionService() {
             .setHandleAudioBecomingNoisy(true)
             .build()
         player.addListener(widgetListener)
+        MusicWidgetProvider.update(this, player)
 
         val sessionActivity = PendingIntent.getActivity(
             this,

@@ -6,4 +6,10 @@
     <color name="widget_on_surface">#1D1B20</color>
     <color name="widget_on_surface_variant">#49454F</color>
     <color name="widget_art_background">#EADDFF</color>
+    <color name="widget_control_background">#E8DEF8</color>
+    <color name="widget_primary_container">#EADDFF</color>
+    <color name="widget_on_control">#1D192B</color>
+    <color name="widget_on_primary_container">#1D192B</color>
+    <color name="widget_on_image">#FFFFFF</color>
+    <color name="widget_overlay_control">#40FFFFFF</color>
 </resources>
