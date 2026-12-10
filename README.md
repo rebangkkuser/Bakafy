@@ -67,6 +67,7 @@ Builds and compilation must be performed exclusively through GitHub Actions. See
 - [x] Settings hub (theme, dynamic color, audio info)
 - [x] Audio playback with Media3
 - [x] Playback queue
+- [x] Home screen widget with playback controls
 - [x] Playlists
 - [x] Album and artist browsing
 - [x] Room database integration

@@ -9,10 +9,17 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import org.bangkkuser.bakafy.MainActivity
+import org.bangkkuser.bakafy.widget.MusicWidgetProvider
 
 class MusicService : MediaSessionService() {
 
     private var mediaSession: MediaSession? = null
+
+    private val widgetListener = object : Player.Listener {
+        override fun onEvents(player: Player, events: Player.Events) {
+            MusicWidgetProvider.update(this@MusicService, player)
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -26,6 +33,7 @@ class MusicService : MediaSessionService() {
             )
             .setHandleAudioBecomingNoisy(true)
             .build()
+        player.addListener(widgetListener)
 
         val sessionActivity = PendingIntent.getActivity(
             this,
@@ -56,6 +64,8 @@ class MusicService : MediaSessionService() {
 
     override fun onDestroy() {
         mediaSession?.run {
+            player.removeListener(widgetListener)
+            MusicWidgetProvider.clear(this@MusicService)
             player.release()
             release()
         }
